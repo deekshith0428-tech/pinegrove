@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #1a2421;
+    background-color: #ffffff;
+  }
+  
+  body {
+    @apply antialiased overflow-x-hidden;
+  }
+
+  /* Premium scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f4f7f5;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0d5c3a;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #073c25;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-premium;
+  }
+  
+  .glass-nav {
+    @apply bg-white/60 backdrop-blur-lg border-b border-white/20;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-forest via-forest-light to-gold;
+  }
+
+  .btn-premium-primary {
+    @apply relative overflow-hidden bg-forest text-white px-8 py-3.5 rounded-full font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:bg-forest-light active:scale-95;
+  }
+
+  .btn-premium-secondary {
+    @apply relative overflow-hidden bg-white text-forest border border-forest/20 px-8 py-3.5 rounded-full font-semibold transition-all duration-300 hover:bg-forest/5 active:scale-95;
+  }
+
+  .btn-premium-gold {
+    @apply relative overflow-hidden bg-gold text-forest-dark px-8 py-3.5 rounded-full font-semibold transition-all duration-300 shadow-md hover:shadow-lg hover:bg-gold-light active:scale-95;
+  }
+}
+
+/* Animations and keyframes */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float-delayed {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+}
+
+/* Custom styles for masonry and timelines */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-gap: 1.5rem;
+}
+
+/* Remove default autofill styles in forms */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+  -webkit-text-fill-color: #0d5c3a !important;
+}
+
+/* Ripple styles */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: ripple-effect 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
