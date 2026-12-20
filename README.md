@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# Pinegrove Junior College
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Official website for Pinegrove Junior College, Gandipet, Hyderabad - a single-page site presenting the college's courses, faculty, results, facilities and admissions information for prospective students and parents.
 
-Currently, two official plugins are available:
+**Live site:** https://pinegrove-ten.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Hero section introducing the college, with a preloader
+- Courses: MPC, BiPC, CEC, MEC with IIT-JEE, NEET, EAMCET and CA foundation coaching
+- Why Pinegrove / differentiators section
+- Faculty profiles (IIT/NIT alumni mentors)
+- Results and topper highlights
+- Campus life gallery
+- Facilities, clubs and events
+- Testimonials and FAQs
+- Admissions section with an enquiry form
+- Contact details, map and WhatsApp call-to-action
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- React + TypeScript
+- Vite (build tool and dev server)
+- Tailwind CSS + PostCSS
+- Oxlint for linting
+- Deployed on Vercel
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Run Locally
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+    git clone https://github.com/deekshith0428-tech/pinegrove.git
+    cd pinegrove
+    npm install
+    npm run dev
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open the local URL printed by Vite (usually http://localhost:5173).
+
+To build for production:
+
+    npm run build
+
+## Built By
+
+Built by Deekshith (deekshith0428-tech) and Rishi Tej (ellururishitej-cpu).
